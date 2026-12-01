@@ -1,7 +1,5 @@
 # Proposed Approach
 
-<!-- changed v0.2.0 feedback: New chapter. Proposes a national approach: human-readable codes in the US local code system 99SAU, one OBX per schedule authority. -->
-
 This chapter proposes how to identify schedule authorities in HL7 v2 now,
 nationally, without waiting for a permanent home for the codes. It was first
 proposed in draft technical guidance on risk-based CDS in query and response

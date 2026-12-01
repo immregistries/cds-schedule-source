@@ -20,8 +20,6 @@ Practices (ACIP). Forecasts increasingly follow other schedule authorities, such
 as professional societies or jurisdictions. Systems that receive a forecast
 need to know which schedule it follows.
 
-<!-- changed v0.2.0: PHIN VADS has been sunset, with no successor process yet. -->
-
 Today there is only one code for this. An HL7 v2 query response can carry
 the schedule used in LOINC 59779-9, *Immunization schedule used*, but the only
 value defined is `VXC16`, ACIP. In FHIR, the ImmDS + HALO draft has a *Schedule
@@ -30,8 +28,6 @@ published, has been sunset, and no location documents even `VXC16`.
 
 An implementer has asked which codes to send for non-ACIP schedules, and who
 will maintain them. They need a national answer, not one per state.
-
-<!-- changed v0.2.0 feedback: The guide now proposes an approach. -->
 
 This Topic Reference
 [proposes an approach](04-proposed-approach.md#proposed-approach) that can

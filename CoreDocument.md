@@ -34,8 +34,6 @@ Practices (ACIP). Forecasts increasingly follow other schedule authorities, such
 as professional societies or jurisdictions. Systems that receive a forecast
 need to know which schedule it follows.
 
-> **Changed in v0.2.0:** PHIN VADS has been sunset, with no successor process yet.
-
 Today there is only one code for this. An HL7 v2 query response can carry
 the schedule used in LOINC 59779-9, *Immunization schedule used*, but the only
 value defined is `VXC16`, ACIP. In FHIR, the ImmDS + HALO draft has a *Schedule
@@ -44,8 +42,6 @@ published, has been sunset, and no location documents even `VXC16`.
 
 An implementer has asked which codes to send for non-ACIP schedules, and who
 will maintain them. They need a national answer, not one per state.
-
-> **Changed in v0.2.0, feedback wanted:** The guide now proposes an approach.
 
 This Topic Reference
 [proposes an approach](content/04-proposed-approach.md#proposed-approach) that can
@@ -68,20 +64,12 @@ here.
 
 ---
 
-# What changed in v0.2.0
+# What changed in v0.3.0
 
-- [Executive Summary](#executive-summary): The guide now proposes an approach. *(feedback wanted)*
-- [Schedule Authorities](#schedule-authorities): Proposed codes added from the Proposed Approach, and IDSA added as a candidate. *(feedback wanted)*
-- [Proposed Approach](#proposed-approach): New chapter. Proposes a national approach: human-readable codes in the US local code system 99SAU, one OBX per schedule authority. *(feedback wanted)*
-- [Working decisions](#working-decisions): New working decisions on sending several authorities, the proposed codes, VXU, and the role of the schedule used. *(feedback wanted)*
-- [Executive Summary](#executive-summary): PHIN VADS has been sunset, with no successor process yet.
-- [HL7 v2](#hl7-v2): Added the link to the bulletin.
-- [HL7 v2](#hl7-v2): 30982-3 is described by its use in evaluation and in forecast.
-- [HL7 v2](#hl7-v2): OBX-5 is constrained to one value in every profile; the claim about base HL7 v2 was removed.
-- [FHIR](#fhir): Change requests already exist.
-- [Code set publication](#code-set-publication): PHIN VADS has been sunset, and no location documents even VXC16.
-- [Options for the code system](#options-for-the-code-system): CS-A now includes codes that do not follow VXC conventions; CS-E added as the proposed option.
-- [Open questions](#open-questions): Statuses updated; OQ-3 and OQ-5 resolved, OQ-1 and OQ-8 have a proposed answer.
+- [FHIR](#fhir): The change requests are identified and linked.
+- [Options for the code system](#options-for-the-code-system): ICE noted as an example.
+- [Implementations](#implementations): New section describing how ICE, an open-source CDS engine, reports schedule authorities.
+- [Open questions](#open-questions): ICE added as a source; change requests identified; new question on aligning ICE and national codes.
 
 ---
 
@@ -170,24 +158,18 @@ The first two points are now working decisions
   (Release 1.5), the query response (Z32/Z42) carries the schedule used in an OBX
   with OBX-3 = `59779-9^Immunization schedule used^LN`.
 - The only value in its value set is `VXC16^ACIP^CDCPHINVS`.
-> **Changed in v0.2.0:** Added the link to the bulletin.
-
 - The September 2026 CDC Technical Assistance Bulletin (TAB),
   [*CDS in RSP Alignment*](https://repository.immregistries.org/files/resources/6644ed1c1e7bc/tab_cds_in_rsp_alignment.pdf),
   lists 59779-9 as **MAY return** for evaluation and for forecast. It defines no
   values beyond ACIP.
 - Because the observation is optional, conformance testing (for example the
   Immunization Test Suite) accepts a response without it.
-> **Changed in v0.2.0:** 30982-3 is described by its use in evaluation and in forecast.
-
 - The schedule belongs in 59779-9 ([WD-4](content/90-working-decisions.md#wd-4)).
   LOINC 30982-3 carries the reason for a dose's validity in the evaluation and
   the reason for a recommendation in the forecast; it does not name the
   schedule.
 - For combination vaccines, the 59779-9 for each component vaccine group shares
   its OBX-4 sub-ID with that group's 30956-7, 59781-5 and 30973-2 OBXs.
-> **Changed in v0.2.0:** OBX-5 is constrained to one value in every profile; the claim about base HL7 v2 was removed.
-
 - The IIS implementation guide constrains OBX-5 to a single value [1..1] in all
   profiles. More than one authority is therefore sent as more than one OBX
   ([WD-6](content/90-working-decisions.md#wd-6)).
@@ -197,20 +179,31 @@ The first two points are now working decisions
 - The ImmDS + HALO FHIR IG (draft, v0.1.0) defines a *Schedule Authority*
   extension on `ImmunizationEvaluation` and `ImmunizationRecommendation`. It has
   no code binding yet.
-> **Changed in v0.2.0:** Change requests already exist.
+> **Changed in v0.3.0:** The change requests are identified and linked.
 
 - Base FHIR `ImmunizationEvaluation.authority` and
   `ImmunizationRecommendation.authority` exist but do not repeat. Change
-  requests to make them repeatable already exist and are to be identified
-  ([OQ-7](content/90-working-decisions.md#oq-7)).
+  requests against the Immunization Incubator, all unresolved as of December
+  2026 ([OQ-7](content/90-working-decisions.md#oq-7)):
+  - [FHIR-56989](https://jira.hl7.org/browse/FHIR-56989): make
+    `ImmunizationEvaluation.authority` 0..*.
+  - [FHIR-56990](https://jira.hl7.org/browse/FHIR-56990): make
+    `ImmunizationRecommendation.authority` 0..*.
+  - [FHIR-57247](https://jira.hl7.org/browse/FHIR-57247): move
+    `ImmunizationRecommendation.authority` into the `recommendation` backbone
+    element, so each recommendation can name its own authority.
+- [ICE](content/06-related-work.md#ice) already returns a repeating
+  `ImmunizationRecommendation.recommendation.authority`. The
+  [ImmDS + HALO call of October 1, 2026](https://informatics.immregistries.org/hub/es/agenda?meetingId=65)
+  ([topic 1](https://informatics.immregistries.org/hub/es/topic/1)) discussed
+  implementing these tickets in ICE ahead of the Immunization Incubator.
+
 - The [Immunization CDS Topic Reference](https://immregistries.github.io/immunization-cds/latest/)
   (topic 1) defines *Schedule Authority* and *Knowledge Base*. This topic uses
   those definitions rather than restating them
   ([WD-2](content/90-working-decisions.md#wd-2)).
 
 ## Code set publication {#code-set-publication}
-
-> **Changed in v0.2.0:** PHIN VADS has been sunset, and no location documents even VXC16.
 
 - `VXC16` was published in a CDC value set through PHIN VADS (code system
   `CDCPHINVS`).
@@ -222,8 +215,6 @@ The first two points are now working decisions
 ---
 
 # Schedule Authorities
-
-> **Changed in v0.2.0, feedback wanted:** Proposed codes added from the Proposed Approach, and IDSA added as a candidate.
 
 These are candidates to collect and confirm. Codes other than ACIP's are
 proposed, not assigned; see the [Proposed Approach](content/04-proposed-approach.md#proposed-codes).
@@ -242,8 +233,6 @@ Suggestions for missing candidates are welcome.
 ---
 
 # Proposed Approach
-
-> **Changed in v0.2.0, feedback wanted:** New chapter. Proposes a national approach: human-readable codes in the US local code system 99SAU, one OBX per schedule authority.
 
 This chapter proposes how to identify schedule authorities in HL7 v2 now,
 nationally, without waiting for a permanent home for the codes. It was first
@@ -337,13 +326,13 @@ options raised earlier:
 Options for [OQ-1](content/90-working-decisions.md#oq-1). CS-E is the one proposed
 ([WD-7](content/90-working-decisions.md#wd-7)); the others are kept for comparison.
 
-> **Changed in v0.2.0 (CS-A, CS-E):** CS-A now includes codes that do not follow VXC conventions; CS-E added as the proposed option.
+> **Changed in v0.3.0 (CS-C):** ICE noted as an example.
 
 | ID | Option | Considerations |
 |---|---|---|
 | CS-A | **Extend the CDC value set.** Add new codes alongside `VXC16`, following the VXC-style conventions or not. | Keeps continuity, but depends on CDC creating and publishing codes, and no process for that is in place. |
 | CS-B | **A community-maintained code system.** AIRA or the IFG publishes and versions the list with a stable identifier, for use in HL7 v2 (a registered coding system name for OBX-5.3) and in FHIR (a canonical URI). | Independent of PHIN VADS, but needs governance and an HL7 v2 coding system registration. |
-| CS-C | **Organization identifiers.** Identify the authority as an organization rather than through a coded concept. | Fits FHIR better than HL7 v2. |
+| CS-C | **Organization identifiers.** Identify the authority as an organization rather than through a coded concept. | Fits FHIR better than HL7 v2. ICE already identifies authorities this way in FHIR ([ICE](content/06-related-work.md#ice)). |
 | CS-D | **Do nothing for now.** Send ACIP only and omit 59779-9 otherwise. | See [Interim guidance](content/04-proposed-approach.md#interim-guidance). |
 | CS-E | **A national local code system.** Human-readable codes in `99SAU`, with `VXC16` kept for ACIP. | Proposed. Follows HL7 rules for local code systems and needs no coordination with CDC. Still a local code system, but local to the United States rather than to one state. See the [Proposed Approach](content/04-proposed-approach.md#proposed-codes). |
 
@@ -376,6 +365,41 @@ Related topics are linked rather than repeated here.
 | [LOINC Usage in OBX, topic 65](https://informatics.immregistries.org/hub/es/topic/65) | General rules for LOINC observations, including 59779-9 and 30982-3. |
 | [National Immunization Technical Advisory Groups, topic 89](https://informatics.immregistries.org/hub/es/topic/89) | Other countries' advisory groups, candidates for schedule authority codes. |
 
+## Implementations {#implementations}
+
+> **Changed in v0.3.0:** New section describing how ICE, an open-source CDS engine, reports schedule authorities.
+
+Current implementations are described for comparison with the
+[Proposed Approach](content/04-proposed-approach.md). They are not proposals.
+
+### ICE {#ice}
+
+The open-source Immunization Calculation Engine (ICE) documents its
+[schedule authority codes](https://github.com/cdsframework/ice/blob/main-v2/docs/reference/schedule-authority.md)
+and [how it outputs them](https://github.com/cdsframework/ice/blob/main-v2/docs/configuration/output-configuration.md#vaccine-group-rules-artifact-and-schedule-authorities):
+
+- It returns the schedule authority or authorities configured for each vaccine
+  group recommendation. It does not take an authority in the request. Output is
+  off unless the service-wide setting `output-schedule-authorities` is enabled.
+- In its SOAP/vMR interface, each authority is an `observationResult` under the
+  forecast proposal, with focus code `ICE_VACCINE_GROUP_SCHEDULE_AUTHORITIES`
+  and the authority code, in code system `2.16.840.1.113883.3.795.12.100.12`,
+  as its interpretation.
+- In FHIR, it uses base `ImmunizationRecommendation.recommendation.authority`,
+  treated as repeating. Each authority is a reference to an Organization,
+  identified by system `http://terminology.cdsframework.org/ice/schedule-authority`
+  and the authority code. Several authorities share one recommendation, as in
+  [WD-6](content/90-working-decisions.md#wd-6).
+- Its documentation does not cover HL7 v2. A system that returns ICE results in
+  a query response maps the codes to 59779-9 itself
+  ([OQ-9](content/90-working-decisions.md#oq-9)).
+
+| ICE code | Schedule authority | Proposed HL7 v2 code |
+|---|---|---|
+| `ACIP_CDC` | [SA-1](content/03-schedule-authorities.md#sa-1) ACIP (CDC) | `VXC16^ACIP^CDCPHINVS` |
+| `AAP` | [SA-2](content/03-schedule-authorities.md#sa-2) AAP | `AAP^AAP^99SAU` |
+| `AAFP` | [SA-3](content/03-schedule-authorities.md#sa-3) AAFP | `AAFP^AAFP^99SAU` |
+
 ---
 
 # Appendix: Working Decisions and Open Questions
@@ -386,8 +410,6 @@ discussion, not a final or approved decision. Each records where it came from so
 it can be revisited. IDs are kept stable.
 
 ## Working decisions
-
-> **Changed in v0.2.0 (WD-6, WD-7, WD-8, WD-9), feedback wanted:** New working decisions on sending several authorities, the proposed codes, VXU, and the role of the schedule used.
 
 | ID | Working decision | Basis |
 |---|---|---|
@@ -406,15 +428,16 @@ it can be revisited. IDs are kept stable.
 Each question needs discussion before the affected text is settled. Questions
 that belong to a related topic are referred there rather than answered here.
 
-> **Changed in v0.2.0 (OQ-1, OQ-3, OQ-4, OQ-5, OQ-7, OQ-8):** Statuses updated; OQ-3 and OQ-5 resolved, OQ-1 and OQ-8 have a proposed answer.
+> **Changed in v0.3.0 (OQ-1, OQ-7, OQ-9):** ICE added as a source; change requests identified; new question on aligning ICE and national codes.
 
 | ID | Question | Sources in tension | Status |
 |---|---|---|---|
-| OQ-1 | Which code system and identifier goes in OBX-5.3, and in FHIR? | [Options CS-A to CS-E](content/05-code-system-and-publication.md#code-system-options) | Proposed answer for HL7 v2 in WD-7; FHIR open |
+| OQ-1 | Which code system and identifier goes in OBX-5.3, and in FHIR? | [Options CS-A to CS-E](content/05-code-system-and-publication.md#code-system-options); [ICE](content/06-related-work.md#ice) uses Organization identifiers in FHIR | Proposed answer for HL7 v2 in WD-7; FHIR open |
 | OQ-2 | Who maintains the list, and through what process are codes added? | PHIN VADS sunset; no successor named | Open |
 | OQ-3 | When more than one authority applies, should OBX-5 repeat or should the OBX repeat? What do EHRs need? | IIS IG constrains OBX-5 to one value | Resolved by WD-6 |
 | OQ-4 | Should jurisdiction-specific schedules get their own codes, or should jurisdictional adaptations be expressed through the Knowledge Base (topic 1)? | [SA-5](content/03-schedule-authorities.md#sa-5); topic 1 Knowledge Base | Open; low priority until someone asks to express this |
 | OQ-5 | Should the same codes be used in VXU, or only in query responses? | Not yet discussed | Resolved by WD-8 |
 | OQ-6 | Did the IFG request from May 2026 go forward, and where does it stand? | [Earlier discussion](content/01-background.md#earlier-discussion) | To confirm |
-| OQ-7 | Should change requests be filed to make base FHIR `ImmunizationEvaluation.authority` and `ImmunizationRecommendation.authority` repeatable? | [FHIR](content/02-current-state.md#fhir) | Change requests already exist; to be identified and linked |
+| OQ-7 | Should change requests be filed to make base FHIR `ImmunizationEvaluation.authority` and `ImmunizationRecommendation.authority` repeatable? | [FHIR](content/02-current-state.md#fhir) | Filed: FHIR-56989, FHIR-56990 and FHIR-57247; awaiting resolution |
 | OQ-8 | What should implementers send before codes are published? | [Interim guidance](content/04-proposed-approach.md#interim-guidance) | Proposed answer in WD-7 |
+| OQ-9 | Should implementation codes such as ICE's (`ACIP_CDC`, `AAP`, `AAFP`) align with the national codes, or should systems map between them? | [ICE](content/06-related-work.md#ice); [Proposed codes](content/04-proposed-approach.md#proposed-codes); WD-5 | Open |

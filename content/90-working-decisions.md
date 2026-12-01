@@ -9,8 +9,6 @@ it can be revisited. IDs are kept stable.
 
 <!-- row-anchors -->
 
-<!-- changed v0.2.0 feedback rows=WD-6,WD-7,WD-8,WD-9: New working decisions on sending several authorities, the proposed codes, VXU, and the role of the schedule used. -->
-
 | ID | Working decision | Basis |
 |---|---|---|
 | WD-1 | Until a permanent home is found, whatever the community recommends for identifying schedule authorities in immunization messages is documented in this Topic Reference. | Topic direction, December 2026 |
@@ -30,15 +28,16 @@ that belong to a related topic are referred there rather than answered here.
 
 <!-- row-anchors -->
 
-<!-- changed v0.2.0 rows=OQ-1,OQ-3,OQ-4,OQ-5,OQ-7,OQ-8: Statuses updated; OQ-3 and OQ-5 resolved, OQ-1 and OQ-8 have a proposed answer. -->
+<!-- changed v0.3.0 rows=OQ-1,OQ-7,OQ-9: ICE added as a source; change requests identified; new question on aligning ICE and national codes. -->
 
 | ID | Question | Sources in tension | Status |
 |---|---|---|---|
-| OQ-1 | Which code system and identifier goes in OBX-5.3, and in FHIR? | [Options CS-A to CS-E](05-code-system-and-publication.md#code-system-options) | Proposed answer for HL7 v2 in WD-7; FHIR open |
+| OQ-1 | Which code system and identifier goes in OBX-5.3, and in FHIR? | [Options CS-A to CS-E](05-code-system-and-publication.md#code-system-options); [ICE](06-related-work.md#ice) uses Organization identifiers in FHIR | Proposed answer for HL7 v2 in WD-7; FHIR open |
 | OQ-2 | Who maintains the list, and through what process are codes added? | PHIN VADS sunset; no successor named | Open |
 | OQ-3 | When more than one authority applies, should OBX-5 repeat or should the OBX repeat? What do EHRs need? | IIS IG constrains OBX-5 to one value | Resolved by WD-6 |
 | OQ-4 | Should jurisdiction-specific schedules get their own codes, or should jurisdictional adaptations be expressed through the Knowledge Base (topic 1)? | [SA-5](03-schedule-authorities.md#sa-5); topic 1 Knowledge Base | Open; low priority until someone asks to express this |
 | OQ-5 | Should the same codes be used in VXU, or only in query responses? | Not yet discussed | Resolved by WD-8 |
 | OQ-6 | Did the IFG request from May 2026 go forward, and where does it stand? | [Earlier discussion](01-background.md#earlier-discussion) | To confirm |
-| OQ-7 | Should change requests be filed to make base FHIR `ImmunizationEvaluation.authority` and `ImmunizationRecommendation.authority` repeatable? | [FHIR](02-current-state.md#fhir) | Change requests already exist; to be identified and linked |
+| OQ-7 | Should change requests be filed to make base FHIR `ImmunizationEvaluation.authority` and `ImmunizationRecommendation.authority` repeatable? | [FHIR](02-current-state.md#fhir) | Filed: FHIR-56989, FHIR-56990 and FHIR-57247; awaiting resolution |
 | OQ-8 | What should implementers send before codes are published? | [Interim guidance](04-proposed-approach.md#interim-guidance) | Proposed answer in WD-7 |
+| OQ-9 | Should implementation codes such as ICE's (`ACIP_CDC`, `AAP`, `AAFP`) align with the national codes, or should systems map between them? | [ICE](06-related-work.md#ice); [Proposed codes](04-proposed-approach.md#proposed-codes); WD-5 | Open |

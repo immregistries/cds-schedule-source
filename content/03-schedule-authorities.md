@@ -1,7 +1,5 @@
 # Schedule Authorities
 
-<!-- changed v0.2.0 feedback: Proposed codes added from the Proposed Approach, and IDSA added as a candidate. -->
-
 These are candidates to collect and confirm. Codes other than ACIP's are
 proposed, not assigned; see the [Proposed Approach](04-proposed-approach.md#proposed-codes).
 Suggestions for missing candidates are welcome.

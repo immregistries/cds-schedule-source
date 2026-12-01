@@ -4,7 +4,7 @@
   "status": "Draft",
   "interophubTopic": 25,
   "repository": "https://github.com/immregistries/cds-schedule-source",
-  "version": "v0.2.0",
+  "version": "v0.3.0",
   "license": "Content licensed CC BY 4.0",
   "navLabels": {
     "background": "Background",
