@@ -16,23 +16,23 @@ purpose:
 ideas:
   - id: today
     label: "One code today"
-    text: "HL7 v2 has only VXC16 (ACIP) in LOINC 59779-9; FHIR has an unbound extension."
+    text: "HL7 v2 has only VXC16 (ACIP) in LOINC 59779-9, and PHIN VADS has been sunset."
     ref: current-state
     icon: file-text
-  - id: authorities
-    label: "Candidate authorities"
-    text: "ACIP, professional societies, jurisdictions, and other countries' NITAGs."
-    ref: schedule-authorities
+  - id: codes
+    label: "Proposed: 99SAU codes"
+    text: "Human-readable national codes such as AAP and ACOG; ACIP keeps VXC16."
+    ref: proposed-codes
     icon: building-2
-  - id: code-system
-    label: "Code system and home"
-    text: "Options to choose from as PHIN VADS is sunset; none chosen."
-    ref: code-system-and-publication
+  - id: multiple
+    label: "One OBX per authority"
+    text: "Repeat the 59779-9 OBX when more than one authority applies."
+    ref: multiple-authorities
+    icon: layers
+  - id: home
+    label: "Permanent home"
+    text: "Who maintains the codes, and where they live, is still open."
+    ref: where-the-codes-will-live
     icon: database
-  - id: interim
-    label: "Interim guidance"
-    text: "What to send before codes are published: to be decided."
-    ref: interim-guidance
-    icon: flag
-alt: "CDS Schedule Source at a glance: identifying the schedule authority a CDS forecast follows, with four ideas: one code today, candidate authorities, the code system and its home, and interim guidance."
+alt: "CDS Schedule Source at a glance: identifying the schedule authority a CDS forecast follows, with four ideas: one code today, proposed human-readable 99SAU codes, one OBX per authority, and the codes' permanent home."
 topic_link: true

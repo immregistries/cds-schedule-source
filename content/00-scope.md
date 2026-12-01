@@ -23,6 +23,9 @@ messages, the schedule authority that a CDS evaluation or forecast follows.
   [CDS Response Improvements (RSP), topic 53](https://informatics.immregistries.org/hub/es/topic/53).
 - General rules for LOINC observations in OBX segments. See
   [LOINC Usage in OBX, topic 65](https://informatics.immregistries.org/hub/es/topic/65).
+- Sending schedule authority in VXU messages: there is no use case for
+  submitting it to an IIS ([WD-8](90-working-decisions.md#wd-8)) (not covered
+  by any current topic).
 - Describing other countries' advisory groups. See
   [National Immunization Technical Advisory Groups, topic 89](https://informatics.immregistries.org/hub/es/topic/89).
 
@@ -30,5 +33,3 @@ messages, the schedule authority that a CDS evaluation or forecast follows.
 
 - Whether jurisdiction schedules get codes of their own, or are expressed
   through the Knowledge Base ([OQ-4](90-working-decisions.md#oq-4)).
-- Whether the same codes are also used in VXU messages, or only in responses
-  ([OQ-5](90-working-decisions.md#oq-5)).

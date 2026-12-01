@@ -10,8 +10,8 @@ assembled in the order listed in [CDSScheduleSource.qmd](../CDSScheduleSource.qm
 | [01-background.md](01-background.md) | The implementer questions that opened the topic, and earlier discussion |
 | [02-current-state.md](02-current-state.md) | HL7 v2, FHIR, and code set publication today |
 | [03-schedule-authorities.md](03-schedule-authorities.md) | Candidate schedule authorities |
-| [04-code-system-and-publication.md](04-code-system-and-publication.md) | Options for the code system, and where the codes will live |
-| [05-interim-guidance.md](05-interim-guidance.md) | Options for implementers before codes are published |
+| [04-proposed-approach.md](04-proposed-approach.md) | The proposed codes, sending several authorities, display, an example, and interim options |
+| [05-code-system-and-publication.md](05-code-system-and-publication.md) | Options for the code system, and where the codes will live |
 | [06-related-work.md](06-related-work.md) | Related InteropHub topics |
 | [90-working-decisions.md](90-working-decisions.md) | Appendix: working decisions and open questions |
 | [infographic.yml](infographic.yml) | The primary infographic: the topic at a glance, each part referring to the section it summarizes |

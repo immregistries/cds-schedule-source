@@ -27,5 +27,7 @@ Each is reviewed before its content is used.
 
 | Document | Date | Use |
 |---|---|---|
+| Draft technical guidance, *Enabling Risk-Based CDS through HL7 V2 Query and Response*, v0.3 | December 2026, in revision | The Proposed Approach: `99SAU` codes, one OBX per authority, display guidance (v0.2.0) |
+| Comments on the v0.1.0 web guide, InteropHub | 1 December 2026 | PHIN VADS status, the TAB link, OBX-5, code system options, VXU, OQ-4 and OQ-7 (v0.2.0) |
 | AIRA technical assistance records | May and November 2026 | Implementer questions and earlier discussion, summarized without identifying requesters (v0.1.0) |
 | [Initial working draft](../review/2026-12-01-initial-draft.md) | 1 December 2026 | The text version 0.1.0 was split from |

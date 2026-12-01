@@ -15,9 +15,9 @@ date-format: "MMMM YYYY"
 
 {{< include content/03-schedule-authorities.md >}}
 
-{{< include content/04-code-system-and-publication.md >}}
+{{< include content/04-proposed-approach.md >}}
 
-{{< include content/05-interim-guidance.md >}}
+{{< include content/05-code-system-and-publication.md >}}
 
 {{< include content/06-related-work.md >}}
 

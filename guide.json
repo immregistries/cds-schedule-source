@@ -4,14 +4,14 @@
   "status": "Draft",
   "interophubTopic": 25,
   "repository": "https://github.com/immregistries/cds-schedule-source",
-  "version": "v0.1.0",
+  "version": "v0.2.0",
   "license": "Content licensed CC BY 4.0",
   "navLabels": {
     "background": "Background",
     "current-state": "Current State",
     "schedule-authorities": "Authorities",
+    "proposed-approach": "Proposal",
     "code-system-and-publication": "Code System",
-    "interim-guidance": "Interim",
     "related-work": "Related Work",
     "working-decisions": "Decisions"
   },
