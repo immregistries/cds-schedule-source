@@ -1,0 +1,24 @@
+---
+title: "CDS Schedule Source"
+subtitle: "Working Proposal for Community Discussion — Not a Standard or Final Decision"
+date: last-modified
+date-format: "MMMM YYYY"
+---
+
+{{< include content/00-executive-summary.md >}}
+
+{{< include content/00-scope.md >}}
+
+{{< include content/01-background.md >}}
+
+{{< include content/02-current-state.md >}}
+
+{{< include content/03-schedule-authorities.md >}}
+
+{{< include content/04-code-system-and-publication.md >}}
+
+{{< include content/05-interim-guidance.md >}}
+
+{{< include content/06-related-work.md >}}
+
+{{< include content/90-working-decisions.md >}}

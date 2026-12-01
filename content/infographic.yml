@@ -1,0 +1,38 @@
+# Primary infographic: this topic at a glance.
+#
+# Canonical source, reviewed like the Markdown in content/. Each label condenses
+# a section of the core document and names it with ref, a heading ID or anchor
+# in content/. Add no claim, number, commitment, or change in certainty that the
+# referenced section does not state. build.ps1 draws the image and places it in
+# the guide and the Word document. Each idea may name an icon from
+# process/templates/infographic/icons/.
+# See "Primary infographic" in process/guidance/TopicReference.md.
+layout: topic-at-a-glance
+arrangement: set
+title: "CDS Schedule Source"
+purpose:
+  text: "Identify, in immunization messages, the schedule authority a CDS evaluation or forecast follows."
+  ref: scope
+ideas:
+  - id: today
+    label: "One code today"
+    text: "HL7 v2 has only VXC16 (ACIP) in LOINC 59779-9; FHIR has an unbound extension."
+    ref: current-state
+    icon: file-text
+  - id: authorities
+    label: "Candidate authorities"
+    text: "ACIP, professional societies, jurisdictions, and other countries' NITAGs."
+    ref: schedule-authorities
+    icon: building-2
+  - id: code-system
+    label: "Code system and home"
+    text: "Options to choose from as PHIN VADS is sunset; none chosen."
+    ref: code-system-and-publication
+    icon: database
+  - id: interim
+    label: "Interim guidance"
+    text: "What to send before codes are published: to be decided."
+    ref: interim-guidance
+    icon: flag
+alt: "CDS Schedule Source at a glance: identifying the schedule authority a CDS forecast follows, with four ideas: one code today, candidate authorities, the code system and its home, and interim guidance."
+topic_link: true
